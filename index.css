@@ -1,0 +1,334 @@
+/* Base styles - imported by index.html */
+
+/* Hide scrollbar for menu */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Theme Variables */
+:root.dark-theme,
+:root {
+  --bg-primary: #020202;
+  --bg-secondary: rgba(255, 255, 255, 0.03);
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --overlay-bg: rgba(0, 0, 0, 0.8);
+}
+
+:root.light-theme {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border-color: rgba(0, 0, 0, 0.1);
+  --overlay-bg: rgba(255, 255, 255, 0.95);
+}
+
+/* Light Theme Overrides - Make text visible and dark */
+.light-theme,
+.light-theme * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.light-theme {
+  background-color: #f8fafc !important;
+}
+
+.light-theme .bg-\[\#020202\] {
+  background-color: #f8fafc !important;
+}
+
+/* Text colors in light theme - make all text dark and visible */
+.light-theme .text-white,
+.light-theme .hero-text {
+  color: #0f172a !important;
+  background: linear-gradient(to bottom, #0f172a 40%, rgba(15, 23, 42, 0.7) 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+/* Hero Name styling for both themes */
+.hero-name {
+  color: #ffffff;
+}
+
+.light-theme .hero-name {
+  color: #0f172a !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  -webkit-text-fill-color: #0f172a !important;
+  background-clip: initial !important;
+}
+
+/* Hero fade effects */
+.hero-fade-left {
+  background: linear-gradient(90deg, rgba(2,2,2,1) 0%, rgba(2,2,2,0.95) 5%, rgba(2,2,2,0.85) 10%, rgba(2,2,2,0.7) 15%, rgba(2,2,2,0.5) 20%, rgba(2,2,2,0.3) 28%, rgba(2,2,2,0.15) 35%, rgba(2,2,2,0.05) 42%, transparent 50%);
+}
+
+.light-theme .hero-fade-left {
+  background: linear-gradient(90deg, rgba(248,250,252,1) 0%, rgba(248,250,252,0.95) 5%, rgba(248,250,252,0.85) 10%, rgba(248,250,252,0.7) 15%, rgba(248,250,252,0.5) 20%, rgba(248,250,252,0.3) 28%, rgba(248,250,252,0.15) 35%, rgba(248,250,252,0.05) 42%, transparent 50%) !important;
+}
+
+.hero-fade-center {
+  background: radial-gradient(ellipse 80% 100% at 50% 50%, transparent 20%, rgba(2,2,2,0.08) 50%, rgba(2,2,2,0.15) 70%, rgba(2,2,2,0.2) 85%);
+}
+
+.light-theme .hero-fade-center {
+  background: radial-gradient(ellipse 80% 100% at 50% 50%, transparent 20%, rgba(248,250,252,0.08) 50%, rgba(248,250,252,0.15) 70%, rgba(248,250,252,0.2) 85%) !important;
+}
+
+.hero-mobile-overlay {
+  background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+}
+
+.light-theme .hero-mobile-overlay {
+  background: linear-gradient(to bottom, rgba(248,250,252,0.6), rgba(248,250,252,0.4), rgba(248,250,252,0.6)) !important;
+}
+
+/* Ensure center area has proper fade */
+.light-theme section::before {
+  content: none !important;
+}
+
+/* Hero content fade shadow */
+.hero-content-fade {
+  background: none;
+  z-index: -1;
+}
+
+.light-theme .hero-content-fade {
+  background: radial-gradient(ellipse 120% 100% at 50% 100%, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.04) 40%, transparent 70%) !important;
+}
+
+/* Remove blur/shadow from hero image in light theme */
+.light-theme .hero-fade-left {
+  background: linear-gradient(90deg, rgba(248,250,252,1) 0%, rgba(248,250,252,0.95) 5%, rgba(248,250,252,0.85) 10%, rgba(248,250,252,0.7) 15%, rgba(248,250,252,0.5) 20%, rgba(248,250,252,0.3) 28%, rgba(248,250,252,0.15) 35%, rgba(248,250,252,0.05) 42%, transparent 50%) !important;
+}
+
+.light-theme .hero-fade-center {
+  background: radial-gradient(ellipse 80% 100% at 50% 50%, transparent 20%, rgba(248,250,252,0.08) 50%, rgba(248,250,252,0.15) 70%, rgba(248,250,252,0.2) 85%) !important;
+}
+
+.light-theme .hero-mobile-overlay {
+  background: linear-gradient(to bottom, rgba(248,250,252,0.6), rgba(248,250,252,0.4), rgba(248,250,252,0.6)) !important;
+}
+
+.light-theme .text-slate-200 {
+  color: #334155 !important;
+}
+
+.light-theme .text-slate-300 {
+  color: #475569 !important;
+}
+
+.light-theme .text-slate-400 {
+  color: #64748b !important;
+}
+
+.light-theme .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Ensure heading texts are visible in light theme */
+.light-theme h1,
+.light-theme h2,
+.light-theme h3,
+.light-theme h4,
+.light-theme h5,
+.light-theme h6 {
+  color: #0f172a !important;
+}
+
+/* Paragraph text in light theme */
+.light-theme p {
+  color: #334155 !important;
+}
+
+/* Menu and navigation text in light theme */
+.light-theme nav a,
+.light-theme .text-slate-400 {
+  color: #475569 !important;
+}
+
+.light-theme nav a:hover,
+.light-theme nav a.active {
+  color: #1e293b !important;
+}
+
+/* Section borders with fade shadows in light theme */
+.light-theme section[class*="border-t"] {
+  position: relative;
+}
+
+.light-theme section[class*="border-t"]::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.04) 40%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.light-theme section[class*="border-t"]::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.15) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Borders in light theme */
+.light-theme .border-white\/10,
+.light-theme .border-white\/5 {
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Backgrounds in light theme */
+.light-theme .bg-white\/5,
+.light-theme .bg-white\/\[0\.02\],
+.light-theme .bg-white\/\[0\.03\] {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+.light-theme .bg-black\/80 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-theme .bg-black\/40 {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.light-theme .bg-\[\#0a0a0a\] {
+  background-color: #ffffff !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+.light-theme .shadow-2xl {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+}
+
+.light-theme .shadow-lg {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05) !important;
+}
+
+.light-theme .shadow-indigo-500\/50,
+.light-theme .shadow-indigo-500\/40,
+.light-theme .shadow-indigo-600\/30,
+.light-theme .shadow-purple-500\/50 {
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.15) !important;
+}
+
+/* Bento cards in light theme */
+.light-theme .bento-item {
+  background: rgba(255, 255, 255, 0.8) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+.light-theme .bento-item:hover {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(99, 102, 241, 0.3) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Keep gradient text colors vibrant in both themes */
+.light-theme .bg-gradient-to-r,
+.light-theme .bg-gradient-to-br,
+.light-theme .bg-gradient-to-b {
+  opacity: 1 !important;
+}
+
+/* Ensure indigo/purple/pink colors stay vibrant */
+.light-theme .text-indigo-400,
+.light-theme .text-indigo-500 {
+  color: #6366f1 !important;
+}
+
+.light-theme .text-purple-400,
+.light-theme .text-purple-500 {
+  color: #a855f7 !important;
+}
+
+.light-theme .text-pink-400,
+.light-theme .text-emerald-400 {
+  opacity: 1 !important;
+}
+
+/* Performance Optimizations */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  content-visibility: auto;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* Hardware acceleration for animations */
+.will-change-transform {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Optimize scroll performance */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent layout shift */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* GPU acceleration for smooth animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Optimize rendering */
+.bento-item {
+  contain: layout style paint;
+}
+
+/* Smooth scrolling with momentum on touch devices */
+.scrollbar-hide {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
